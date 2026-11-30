@@ -44,19 +44,19 @@ TimeAutoMem can be directly applied to any LLMs without retraining:
 -->
 
 ## Abstract
-
-Streaming time series evolve continuously, depending on complete coverage, including historical memory and current observations.
+Streaming time series evolve continuously, and temporal reasoning relies not only on current observations but also on historical memory. 
 
 Existing Time Series Question Answering (TSQA) methods primarily target static time-series segments yet lack dynamic memory beyond the context windows of Large Language Models (LLMs).
 
-This limitation is particularly critical in monitoring systems, such as database AIOps, posing two fundamental challenges from the data and model perspective: (1) autonomous temporal perception and (2) memory-augmented reasoning.
+This limitation is particularly critical in monitoring systems, such as database AIOps, posing two fundamental challenges from the data and model perspective: (1) temporal semantic drift and (2) temporal context reconstruction.
 
-To address these challenges, we propose **TimeAutoMem**,  a streaming **Time** series question answering framework with pattern-aware **Auto**nomous **Mem**ory. Specifically, TimeAutoMem consists of two stages: (a) The Perception stage enables low-cost streaming perception using a lightweight time-series LLM, detects temporal intent from user questions, and autonomously retrieves temporal memory; and (b) the Reasoning stage leverages retrieved temporal evidence and reasoning policies to perform high-quality TSQA with a powerful LLM.
+To address these challenges, we propose **TimeAutoMem**,  a streaming **Time** series question answering framework with pattern-aware **Auto**nomous **Mem**ory. Specifically, TimeAutoMem consists of two stages: (a) Autonomous Perception Memory stage trains an agentic time-series LLM to autonomously detect pattern types, generate pattern captions, and maintain evolving memory without human intervention; and (b) Memory-Augmented Reasoning stage identifies user intents to retrieve temporal evidence and reasoning policies for high-quality answers.
 
-We further introduce **STREAMTSPC-109K**, a streaming TSQA benchmark spanning 13 scenarios and comprising 109,498 question episodes across millions of data points, with textual clues aligned to temporal patterns.
+We further introduce **STREAMTSPC-109K**, a streaming TSQA dataset spanning 13 scenarios and comprising 109,498 questions across millions of data points, with clues aligned to temporal patterns. 
 
-Extensive experiments on real-world datasets demonstrate that TimeAutoMem consistently outperforms advanced methods in accuracy while substantially reducing costs over diverse scenarios.
-<br><br>
+Extensive experiments on real-world datasets demonstrate that TimeAutoMem consistently outperforms advanced methods in accuracy while substantially reducing costs in diverse scenarios.
+
+<br>
 <p align="left">
 <img width="970" alt="image" src="./TimeAutoMem-Motivation.png" />
 <p>
