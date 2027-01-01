@@ -1,0 +1,312 @@
+{
+  "event_bi": {
+    "synthetic": {
+      "sudden spike outlier": [
+        "Benchmark-injected sudden-spike event",
+        "基准注入的突发尖峰事件"
+      ],
+      "level shift outlier": [
+        "Benchmark-injected level-shift event",
+        "基准注入的阶跃水平事件"
+      ],
+      "upward trend": [
+        "Benchmark-injected rising-drift event",
+        "基准注入的上升漂移事件"
+      ],
+      "downward trend": [
+        "Benchmark-injected falling-drift event",
+        "基准注入的下降漂移事件"
+      ],
+      "fixed seasonality": [
+        "Benchmark-injected stable-cycle event",
+        "基准注入的稳定周期事件"
+      ],
+      "shifting seasonality": [
+        "Benchmark-injected drifting-cycle event",
+        "基准注入的漂移周期事件"
+      ],
+      "increased volatility": [
+        "Benchmark-injected widening-band event",
+        "基准注入的波幅增大事件"
+      ],
+      "decreased volatility": [
+        "Benchmark-injected narrowing-band event",
+        "基准注入的波幅收窄事件"
+      ]
+    },
+    "aiops": {
+      "sudden spike outlier": [
+        "Transient service fault / burst-load spike",
+        "瞬时服务故障 / 突发负载尖峰"
+      ],
+      "level shift outlier": [
+        "Deployment / scaling-induced baseline change",
+        "发布或扩缩容引发的基线阶跃"
+      ],
+      "upward trend": [
+        "Sustained resource-pressure build-up",
+        "资源压力持续累积"
+      ],
+      "downward trend": [
+        "Sustained load release",
+        "负载压力持续释放"
+      ],
+      "fixed seasonality": [
+        "Regular diurnal workload cycle",
+        "规律的昼夜负载周期"
+      ],
+      "shifting seasonality": [
+        "Workload cycle phase/amplitude drift",
+        "负载周期相位 / 幅度漂移"
+      ],
+      "increased volatility": [
+        "Service instability / flapping",
+        "服务不稳定 / 抖动"
+      ],
+      "decreased volatility": [
+        "Service stabilisation after intervention",
+        "处置后服务趋稳"
+      ]
+    },
+    "database": {
+      "sudden spike outlier": [
+        "Momentary latch/enqueue contention burst",
+        "瞬时闩锁 / 队列争用尖峰"
+      ],
+      "level shift outlier": [
+        "Execution-plan / batch-schedule baseline change",
+        "执行计划 / 批处理调度基线变更"
+      ],
+      "upward trend": [
+        "Growing I/O or contention pressure",
+        "I/O 或争用压力持续上升"
+      ],
+      "downward trend": [
+        "Contention relief after tuning",
+        "优化后争用持续缓解"
+      ],
+      "fixed seasonality": [
+        "Regular batch/maintenance-window cycle",
+        "规律的批处理 / 维护窗口周期"
+      ],
+      "shifting seasonality": [
+        "Batch-schedule drift",
+        "批处理调度漂移"
+      ],
+      "increased volatility": [
+        "Unstable database load",
+        "数据库负载不稳"
+      ],
+      "decreased volatility": [
+        "Stabilised database load",
+        "数据库负载趋稳"
+      ]
+    },
+    "traffic": {
+      "sudden spike outlier": [
+        "Road-incident congestion burst",
+        "交通事故引发的拥堵脉冲"
+      ],
+      "level shift outlier": [
+        "Persistent road-usage baseline change",
+        "道路使用基线持续改变"
+      ],
+      "upward trend": [
+        "Rush-hour congestion build-up",
+        "高峰拥堵持续积聚"
+      ],
+      "downward trend": [
+        "Congestion clearing after the peak",
+        "高峰过后拥堵消散"
+      ],
+      "fixed seasonality": [
+        "Regular daily commute cycle",
+        "规律的日常通勤周期"
+      ],
+      "shifting seasonality": [
+        "Commute pattern spreading or shifting",
+        "通勤模式展宽或漂移"
+      ],
+      "increased volatility": [
+        "Stop-and-go oscillating congestion",
+        "启停式振荡拥堵"
+      ],
+      "decreased volatility": [
+        "Free-flowing stable traffic",
+        "畅通稳定的车流"
+      ]
+    },
+    "social": {
+      "sudden spike outlier": [
+        "Viral-attention / news mention burst",
+        "热点新闻引发的提及量爆发"
+      ],
+      "level shift outlier": [
+        "Sustained chatter-baseline change",
+        "讨论量基线持续改变"
+      ],
+      "upward trend": [
+        "Growing public attention",
+        "公众关注度持续上升"
+      ],
+      "downward trend": [
+        "Waning public attention",
+        "公众关注度持续回落"
+      ],
+      "fixed seasonality": [
+        "Regular posting-rhythm cycle",
+        "规律的发帖节奏周期"
+      ],
+      "shifting seasonality": [
+        "Posting-rhythm drift",
+        "发帖节奏漂移"
+      ],
+      "increased volatility": [
+        "Event-driven erratic chatter",
+        "事件驱动的讨论波动"
+      ],
+      "decreased volatility": [
+        "Calm baseline chatter",
+        "平静的基线讨论"
+      ]
+    },
+    "ads": {
+      "sudden spike outlier": [
+        "One-off auction cost shock",
+        "单次竞价成本冲击"
+      ],
+      "level shift outlier": [
+        "Retargeting / budget baseline change",
+        "重定向 / 预算引发的成本基线变更"
+      ],
+      "upward trend": [
+        "Sustained campaign cost inflation",
+        "投放成本持续上升"
+      ],
+      "downward trend": [
+        "Improving cost efficiency",
+        "成本效率持续改善"
+      ],
+      "fixed seasonality": [
+        "Regular weekly/daily auction cycle",
+        "规律的周 / 日竞价周期"
+      ],
+      "shifting seasonality": [
+        "Auction-cycle phase shift",
+        "竞价周期相位偏移"
+      ],
+      "increased volatility": [
+        "Unstable auction pricing",
+        "竞价价格不稳"
+      ],
+      "decreased volatility": [
+        "Stable, calm auction pricing",
+        "平稳的竞价价格"
+      ]
+    },
+    "weather_station": {
+      "sudden spike outlier": [
+        "Frontal moisture/pressure excursion",
+        "锋面湿度 / 气压突发偏移"
+      ],
+      "level shift outlier": [
+        "Air-mass regime change",
+        "气团状态阶跃转换"
+      ],
+      "upward trend": [
+        "Sustained moistening/warming drift",
+        "湿度 / 气温持续上升漂移"
+      ],
+      "downward trend": [
+        "Post-frontal drying/cooling drift",
+        "锋后干冷漂移"
+      ],
+      "fixed seasonality": [
+        "Regular diurnal cycle",
+        "规律的昼夜循环"
+      ],
+      "shifting seasonality": [
+        "Diurnal-cycle amplitude/phase drift",
+        "昼夜循环幅度 / 相位漂移"
+      ],
+      "increased volatility": [
+        "Unsettled, rapidly fluctuating conditions",
+        "多变且快速波动的天气"
+      ],
+      "decreased volatility": [
+        "Stable, uniform high-pressure conditions",
+        "稳定均一的高压天气"
+      ]
+    },
+    "usage": {
+      "sudden spike outlier": [
+        "Simulated short-lived usage burst",
+        "模拟的短时用量突增"
+      ],
+      "level shift outlier": [
+        "Simulated persistent usage step change",
+        "模拟的用量持续性阶跃"
+      ],
+      "upward trend": [
+        "Simulated sustained usage growth",
+        "模拟的用量持续增长"
+      ],
+      "downward trend": [
+        "Simulated sustained usage decline",
+        "模拟的用量持续下降"
+      ],
+      "fixed seasonality": [
+        "Simulated stable daily cycle",
+        "模拟的稳定日周期"
+      ],
+      "shifting seasonality": [
+        "Simulated cycle-timing change",
+        "模拟的周期时点变化"
+      ],
+      "increased volatility": [
+        "Simulated erratic demand",
+        "模拟的需求波动加剧"
+      ],
+      "decreased volatility": [
+        "Simulated smoothed demand",
+        "模拟的需求趋于平稳"
+      ]
+    }
+  },
+  "outcome_bi": {
+    "weather_rain": {
+      "rained": [
+        "Verified rainfall within the next 24 hours",
+        "未来 24 小时内确认降雨"
+      ],
+      "not rained": [
+        "Verified dry 24-hour window (no rainfall)",
+        "未来 24 小时确认无雨"
+      ]
+    },
+    "finance": {
+      "increased": [
+        "Significant index rally beyond the threshold",
+        "指数涨幅显著超过阈值"
+      ],
+      "decreased": [
+        "Significant index sell-off beyond the threshold",
+        "指数跌幅显著超过阈值"
+      ],
+      "neutral": [
+        "Neutral consolidation within the threshold band",
+        "阈值带内中性盘整"
+      ]
+    },
+    "healthcare": {
+      "exceeded the average": [
+        "Influenza rate exceeds the historical average",
+        "流感指标超过历史均值"
+      ],
+      "did not exceed the average": [
+        "Rate remains below the historical average",
+        "指标维持在历史均值以下"
+      ]
+    }
+  }
+}

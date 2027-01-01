@@ -1,0 +1,1031 @@
+{
+  "event_lib": {
+    "synthetic": {
+      "sudden spike outlier": [
+        "injected_spike",
+        "Benchmark-injected sudden-spike event",
+        "a narrow impulse is planted outside the stationary baseline band",
+        "it emulates a one-off external shock in a controlled benchmark setting",
+        "classify as a transient shock rather than a regime change"
+      ],
+      "level shift outlier": [
+        "injected_level_shift",
+        "Benchmark-injected level-shift event",
+        "a persistent step moves the series onto a new stationary baseline",
+        "it emulates an abrupt structural change with no return to the old level",
+        "recognise persistence and rebase expectations after the jump"
+      ],
+      "upward trend": [
+        "injected_uptrend",
+        "Benchmark-injected rising-drift event",
+        "a monotonic positive slope is superimposed on the baseline",
+        "it emulates sustained gradual growth rather than an instantaneous jump",
+        "follow the trend over the long horizon rather than alarm on each step"
+      ],
+      "downward trend": [
+        "injected_downtrend",
+        "Benchmark-injected falling-drift event",
+        "a monotonic negative slope is superimposed on the baseline",
+        "it emulates sustained gradual decline in the controlled benchmark",
+        "extrapolate the drift while watching for a reversal"
+      ],
+      "fixed seasonality": [
+        "injected_fixed_cycle",
+        "Benchmark-injected stable-cycle event",
+        "a periodic oscillation with fixed frequency and amplitude is planted",
+        "it emulates a regular, predictable environmental or usage cycle",
+        "detect deviations relative to the cycle, not the cycle itself"
+      ],
+      "shifting seasonality": [
+        "injected_drifting_cycle",
+        "Benchmark-injected drifting-cycle event",
+        "a periodic oscillation whose amplitude or phase evolves is planted",
+        "it emulates a cycle whose timing or intensity is changing",
+        "track the evolving phase rather than assuming a fixed period"
+      ],
+      "increased volatility": [
+        "injected_widening_band",
+        "Benchmark-injected widening-band event",
+        "the fluctuation band is widened while the level is held fixed",
+        "it emulates rising instability around an unchanged mean",
+        "reduce confidence in point forecasts and widen uncertainty bands"
+      ],
+      "decreased volatility": [
+        "injected_narrowing_band",
+        "Benchmark-injected narrowing-band event",
+        "the fluctuation band is compressed while the level is held fixed",
+        "it emulates stabilisation around an unchanged mean",
+        "tighten normal-band thresholds on the stabilised series"
+      ]
+    },
+    "aiops": {
+      "sudden spike outlier": [
+        "transient_fault",
+        "Transient service fault / burst-load spike",
+        "a momentary fault, GC pause, noisy-neighbor or burst-traffic event pushes the KPI far outside its band",
+        "the SLO is briefly at risk but capacity returns without intervention",
+        "triage as transient and avoid triggering a permanent reconfiguration"
+      ],
+      "level shift outlier": [
+        "deployment_change",
+        "Deployment / scaling-induced baseline change",
+        "a release, configuration push or autoscaling event moves the KPI to a persistent new level",
+        "the service runs under a new normal that alert thresholds must adapt to",
+        "verify the new level is healthy, then rebase alert thresholds"
+      ],
+      "upward trend": [
+        "resource_pressure_buildup",
+        "Sustained resource-pressure build-up",
+        "a memory leak, disk fill or steadily rising load drives a monotonic KPI increase",
+        "capacity exhaustion becomes likely if the drift continues",
+        "add capacity or restart leaking components before the SLO is breached"
+      ],
+      "downward trend": [
+        "load_release",
+        "Sustained load release",
+        "traffic draining away from the service steadily lowers utilisation",
+        "low utilisation may indicate failover or lost demand rather than recovery",
+        "check upstream routing before reading the decline as healthy"
+      ],
+      "fixed seasonality": [
+        "diurnal_workload_cycle",
+        "Regular diurnal workload cycle",
+        "the fixed day-night user cycle drives a stable periodic KPI pattern",
+        "periodic peaks are expected and should not be paged on",
+        "suppress periodic alarms and schedule capacity around the cycle"
+      ],
+      "shifting seasonality": [
+        "workload_cycle_drift",
+        "Workload cycle phase/amplitude drift",
+        "new user geography or changed business hours shift the timing or size of daily peaks",
+        "peak-hour capacity plans based on the old cycle start to miss",
+        "retune periodic forecasts and autoscaling schedules"
+      ],
+      "increased volatility": [
+        "service_flapping",
+        "Service instability / flapping",
+        "oscillating replicas, retries or throttling enlarge the KPI fluctuation band",
+        "tail latency and error budgets become unpredictable",
+        "stabilise the control loop before making capacity decisions"
+      ],
+      "decreased volatility": [
+        "service_stabilization",
+        "Service stabilisation after intervention",
+        "a fix or traffic smoothing compresses the fluctuation band",
+        "predictions become reliable again on the stabilised service",
+        "lock in the stable configuration and tighten normal bands"
+      ]
+    },
+    "database": {
+      "sudden spike outlier": [
+        "contention_burst",
+        "Momentary latch/enqueue contention burst",
+        "a short locking-contention event spikes database wait times",
+        "a few transactions slow sharply but throughput recovers",
+        "inspect blocking sessions; no storage action is needed if it is transient"
+      ],
+      "level shift outlier": [
+        "plan_or_schedule_change",
+        "Execution-plan / batch-schedule baseline change",
+        "a new optimizer plan or a newly scheduled job moves the wait-time baseline persistently",
+        "steady-state latency changes for every affected statement",
+        "baseline the new plan and adjust the maintenance window"
+      ],
+      "upward trend": [
+        "io_pressure_growth",
+        "Growing I/O or contention pressure",
+        "growing data volume or an unindexed workload drives waits steadily upward",
+        "long-running queries approach timeout risk",
+        "add indexes or storage I/O before the trend breaches the SLA"
+      ],
+      "downward trend": [
+        "contention_relief",
+        "Contention relief after tuning",
+        "indexing or isolation changes steadily reduce wait times",
+        "recovered headroom changes the normal latency expectation",
+        "reset alert thresholds to the improved baseline"
+      ],
+      "fixed seasonality": [
+        "batch_window_cycle",
+        "Regular batch/maintenance-window cycle",
+        "scheduled jobs create a stable periodic wait pattern",
+        "periodic slowdowns are scheduled rather than incidental",
+        "align the monitoring calendar with the job schedule"
+      ],
+      "shifting seasonality": [
+        "batch_schedule_drift",
+        "Batch-schedule drift",
+        "rescheduled jobs shift the timing or amplitude of periodic waits",
+        "old maintenance-window assumptions no longer hold",
+        "update the schedule model and dependent jobs"
+      ],
+      "increased volatility": [
+        "database_load_instability",
+        "Unstable database load",
+        "competing workloads or storage jitter widen the wait-time band",
+        "timeouts become intermittent and hard to reproduce",
+        "isolate workloads and check storage-latency variance"
+      ],
+      "decreased volatility": [
+        "database_load_steady",
+        "Stabilised database load",
+        "workload consolidation narrows the wait-time band",
+        "latency becomes predictable again",
+        "tighten the normal-band thresholds"
+      ]
+    },
+    "traffic": {
+      "sudden spike outlier": [
+        "incident_congestion_burst",
+        "Road-incident congestion burst",
+        "an accident, breakdown or signal fault produces a sharp, short congestion pulse",
+        "travel time spikes on the affected corridor for the duration of the incident",
+        "dispatch incident response and reroute traffic"
+      ],
+      "level shift outlier": [
+        "roadworks_baseline_change",
+        "Persistent road-usage baseline change",
+        "roadworks or a newly opened route keep traffic at a persistently different level",
+        "the road's normal flow profile changes for days or weeks",
+        "update signal plans and traveller information for the work zone"
+      ],
+      "upward trend": [
+        "congestion_build_up",
+        "Rush-hour congestion build-up",
+        "demand approaching capacity produces a sustained rise in traffic",
+        "gridlock risk grows as density approaches jam conditions",
+        "activate ramp metering and signal optimisation"
+      ],
+      "downward trend": [
+        "congestion_clearing",
+        "Congestion clearing after the peak",
+        "demand eases and flow steadily recovers toward free flow",
+        "capacity returns along the corridor",
+        "release diversion routes as conditions clear"
+      ],
+      "fixed seasonality": [
+        "commute_cycle",
+        "Regular daily commute cycle",
+        "the fixed morning/evening commute rhythm repeats every day",
+        "recurrent congestion is expected at the same hours",
+        "baseline signal timings on the commute schedule"
+      ],
+      "shifting seasonality": [
+        "commute_shift",
+        "Commute pattern spreading or shifting",
+        "school hours, events or changed remote-work shares shift the commute in time or width",
+        "fixed-time signal plans begin to start early or late",
+        "adapt adaptive signal schedules"
+      ],
+      "increased volatility": [
+        "stop_and_go",
+        "Stop-and-go oscillating congestion",
+        "near-capacity flow alternates between stops and surges",
+        "travel-time reliability collapses even without an incident",
+        "stabilise flow with variable speed limits"
+      ],
+      "decreased volatility": [
+        "free_flow",
+        "Free-flowing stable traffic",
+        "demand well below capacity yields smooth, steady flow",
+        "incident-detection thresholds can safely be tightened",
+        "monitor quietly; no intervention required"
+      ]
+    },
+    "social": {
+      "sudden spike outlier": [
+        "viral_mention_burst",
+        "Viral-attention / news mention burst",
+        "a news or earnings event triggers a narrow burst of public mentions",
+        "reputation and IR teams face a short attention spike",
+        "triage sentiment before deciding whether to respond"
+      ],
+      "level shift outlier": [
+        "attention_regime_change",
+        "Sustained chatter-baseline change",
+        "a product launch or sustained campaign moves mention volume to a new level",
+        "always-on monitoring thresholds need recalibration",
+        "reset baseline expectations for the new regime"
+      ],
+      "upward trend": [
+        "growing_attention",
+        "Growing public attention",
+        "an unfolding story drives a sustained rise in mentions",
+        "attention compounds as the story spreads",
+        "prepare communications capacity for continued growth"
+      ],
+      "downward trend": [
+        "waning_attention",
+        "Waning attention after the news cycle",
+        "the story ages and mention volume steadily decays",
+        "the issue is leaving the public agenda",
+        "stand down crisis monitoring gradually"
+      ],
+      "fixed seasonality": [
+        "posting_rhythm_cycle",
+        "Regular posting-rhythm cycle",
+        "fixed daily or weekly user activity drives stable periodic mention swings",
+        "periodic peaks are routine audience behaviour",
+        "schedule content around the expected peaks"
+      ],
+      "shifting seasonality": [
+        "posting_rhythm_drift",
+        "Posting-rhythm drift",
+        "platform changes or audience shifts move the timing of mention cycles",
+        "engagement models trained on the old timing degrade",
+        "re-estimate the audience activity calendar"
+      ],
+      "increased volatility": [
+        "event_driven_chatter",
+        "Event-driven erratic chatter",
+        "an unfolding live event produces rapid mention swings",
+        "sentiment signals become noisy and reactive",
+        "wait for volatility to settle before claiming a trend"
+      ],
+      "decreased volatility": [
+        "calm_baseline_chatter",
+        "Calm baseline chatter",
+        "with no active story, mentions fluctuate in a narrow steady band",
+        "background monitoring only",
+        "keep the quiet-period thresholds tight"
+      ]
+    },
+    "ads": {
+      "sudden spike outlier": [
+        "auction_cost_shock",
+        "One-off auction cost shock",
+        "a competitor exit, bid mistake or flash demand spikes CPM/CPC briefly",
+        "campaign ROAS is distorted for a short window",
+        "verify before changing bids and exclude the shock window from pacing"
+      ],
+      "level shift outlier": [
+        "retargeting_baseline_change",
+        "Retargeting / budget baseline change",
+        "audience retargeting or a new budget moves cost to a persistent new level",
+        "campaign economics operate at a new cost normal",
+        "recompute ROAS targets against the new baseline"
+      ],
+      "upward trend": [
+        "cost_inflation",
+        "Sustained campaign cost inflation",
+        "rising competition drives a steady CPM/CPC increase",
+        "margins erode gradually across the campaign",
+        "phase in bid caps and creative refresh"
+      ],
+      "downward trend": [
+        "cost_efficiency_improvement",
+        "Improving cost efficiency",
+        "relevance gains steadily lower auction costs",
+        "efficiency headroom opens for scaled spend",
+        "reinvest the savings toward scaled acquisition"
+      ],
+      "fixed seasonality": [
+        "auction_cycle",
+        "Regular weekly/daily auction cycle",
+        "fixed advertiser behaviour repeats in a stable periodic cost pattern",
+        "expected cost swings follow the calendar",
+        "time budget pacing to the known cycle"
+      ],
+      "shifting seasonality": [
+        "auction_cycle_drift",
+        "Auction-cycle phase shift",
+        "market-structure change moves the timing of expensive hours",
+        "pacing rules based on the old timing overspend",
+        "refit intra-day cost models"
+      ],
+      "increased volatility": [
+        "ad_market_instability",
+        "Unstable auction pricing",
+        "competitive bidding wars widen the cost fluctuation band",
+        "spend pacing becomes unreliable",
+        "stabilise spend with automated bid ceilings"
+      ],
+      "decreased volatility": [
+        "ad_market_calm",
+        "Stable, calm auction pricing",
+        "competition eases and costs settle into a narrow band",
+        "predictable pacing allows aggressive planning",
+        "tighten anomaly-detection thresholds"
+      ]
+    },
+    "weather_station": {
+      "sudden spike outlier": [
+        "frontal_excursion",
+        "Frontal moisture/pressure excursion",
+        "a passing front briefly drives humidity or pressure far outside the expected band",
+        "a short-lived weather change with rapid recovery follows",
+        "watch for a follow-up convective pulse"
+      ],
+      "level shift outlier": [
+        "air_mass_regime_change",
+        "Air-mass regime change",
+        "a frontal replacement leaves the station under a persistent new air mass",
+        "day-to-day station climatology changes for the period",
+        "rebase short-range normals on the new air mass"
+      ],
+      "upward trend": [
+        "moistening_drift",
+        "Sustained moistening/warming drift",
+        "advection ahead of a storm system steadily raises humidity or temperature",
+        "rain risk grows gradually with the moistening",
+        "raise rain preparedness as the drift continues"
+      ],
+      "downward trend": [
+        "post_frontal_drying",
+        "Post-frontal drying/cooling drift",
+        "high pressure behind a front steadily dries and cools the station",
+        "settled weather becomes more likely",
+        "stand down precipitation alerts"
+      ],
+      "fixed seasonality": [
+        "diurnal_cycle",
+        "Regular diurnal cycle",
+        "solar radiation drives a stable day-night oscillation",
+        "temperature and humidity extrema remain predictable",
+        "use climatological diurnal timing in forecasts"
+      ],
+      "shifting seasonality": [
+        "diurnal_cycle_drift",
+        "Diurnal-cycle amplitude/phase drift",
+        "a cloud-regime or seasonal change shifts the daily cycle",
+        "the climatological timing of extrema drifts",
+        "adjust diurnal forecast templates"
+      ],
+      "increased volatility": [
+        "unsettled_conditions",
+        "Unsettled, rapidly fluctuating conditions",
+        "showery air masses alternate rapidly between sun and rain",
+        "single-window forecasts deserve low confidence",
+        "issue probabilistic, frequently updated forecasts"
+      ],
+      "decreased volatility": [
+        "stable_high_pressure",
+        "Stable, uniform high-pressure conditions",
+        "a blocking high keeps conditions nearly constant",
+        "confidence in persistence forecasts is high",
+        "use steady-state forecasting"
+      ]
+    },
+    "usage": {
+      "sudden spike outlier": [
+        "simulated_promotional_burst",
+        "Simulated short-lived usage burst",
+        "a promotion or weather event injects a narrow demand spike",
+        "it tests detection of a temporary demand pulse",
+        "classify as transient rather than a new baseline"
+      ],
+      "level shift outlier": [
+        "simulated_persistent_step",
+        "Simulated persistent usage step change",
+        "a structural change moves usage to a permanently new level",
+        "planning assumptions must use the post-change level",
+        "rebase capacity plans"
+      ],
+      "upward trend": [
+        "simulated_growth_drift",
+        "Simulated sustained usage growth",
+        "gradual adoption drives a monotonic usage rise",
+        "capacity demand compounds over time",
+        "plan capacity following the drift"
+      ],
+      "downward trend": [
+        "simulated_decline_drift",
+        "Simulated sustained usage decline",
+        "churn or season end drives a steady usage decline",
+        "revenue and capacity forecasts must follow the decline",
+        "right-size provisioning downward"
+      ],
+      "fixed seasonality": [
+        "simulated_daily_cycle",
+        "Simulated stable daily cycle",
+        "a fixed day-night demand rhythm repeats steadily",
+        "recurrent peaks are part of the paired scenario",
+        "detect deviations relative to the cycle"
+      ],
+      "shifting seasonality": [
+        "simulated_cycle_change",
+        "Simulated cycle-timing change",
+        "the cycle amplitude or phase changes between the paired halves",
+        "the comparison question hinges on the changed rhythm",
+        "identify which cycle attribute changed"
+      ],
+      "increased volatility": [
+        "simulated_erratic_demand",
+        "Simulated erratic demand",
+        "demand fluctuates in a widening band",
+        "short-horizon predictions lose reliability",
+        "increase safety stock and buffers"
+      ],
+      "decreased volatility": [
+        "simulated_smooth_demand",
+        "Simulated smoothed demand",
+        "demand settles into a narrow fluctuation band",
+        "forecasts can be tightened",
+        "reduce safety buffers"
+      ]
+    }
+  },
+  "outcome_lib": {
+    "weather_rain": {
+      "rained": [
+        "rainfall_event",
+        "Verified rainfall within the next 24 hours",
+        "a moist frontal or convective system produced measurable rain",
+        "the rain branch of the forecasting task is confirmed",
+        "maintain precipitation alerts"
+      ],
+      "not rained": [
+        "rain_absence",
+        "Verified dry 24-hour window (no rainfall)",
+        "stable high pressure kept humidity below the rain-triggering regime",
+        "the no-rain branch confirms the dry forecast",
+        "stand down rain alerts"
+      ]
+    },
+    "finance": {
+      "increased": [
+        "significant_rally",
+        "Significant index rally beyond the +threshold",
+        "a sustained positive move developed over the horizon window",
+        "the significant-up-move branch of the task is confirmed",
+        "risk-on positioning is justified by the evidence chain"
+      ],
+      "decreased": [
+        "significant_selloff",
+        "Significant index sell-off beyond the -threshold",
+        "a sustained negative move developed over the horizon window",
+        "the significant-down-move branch is confirmed",
+        "defensive positioning is justified by the evidence chain"
+      ],
+      "neutral": [
+        "neutral_consolidation",
+        "Neutral consolidation within the threshold band",
+        "no directional move exceeded the significance threshold",
+        "the neutral branch is confirmed and the event detector should stay silent",
+        "avoid overtrading on sub-threshold noise"
+      ]
+    },
+    "healthcare": {
+      "exceeded the average": [
+        "threshold_exceedance",
+        "Influenza rate exceeds the historical average",
+        "an epidemic wave pushes the rate beyond the historical reference",
+        "the escalation branch of the surveillance task is confirmed",
+        "trigger the public-health response"
+      ],
+      "did not exceed the average": [
+        "below_threshold_surveillance",
+        "Rate remains below the historical average",
+        "activity stays inside the expected non-epidemic band",
+        "surveillance remains at the routine level",
+        "maintain routine monitoring"
+      ]
+    }
+  },
+  "outcome_distractors": {
+    "weather_rain": [
+      "A sensor outage / missing-data gap at the station",
+      "A station-maintenance calibration window",
+      "An unmeasured overnight frost event"
+    ],
+    "finance": [
+      "A trading halt / exchange closure",
+      "A data-feed error with no market move",
+      "A sub-threshold mean-reversion blip"
+    ],
+    "healthcare": [
+      "A reporting backlog with no real case increase",
+      "A laboratory-sensor recalibration",
+      "A one-week paperwork correction"
+    ]
+  },
+  "source_type": {
+    "understanding": "synthetic_benchmark_segment",
+    "reasoning": "real_operational_segment",
+    "prediction": "real_labeled_query_point"
+  },
+  "zh_domain_labels": {
+    "synthetic": "合成流式运维监控",
+    "aiops": "AIOps 云 KPI 监控",
+    "database": "数据库性能监控",
+    "traffic": "城市交通流监控",
+    "social": "社交媒体平台监控",
+    "ads": "在线广告投放监控",
+    "weather_station": "地面气象站监测",
+    "weather_rain": "降雨/径流气象监测",
+    "finance": "金融指数行情",
+    "healthcare": "公共卫生指标监测",
+    "usage": "用量/需求监控"
+  },
+  "zh_events": {
+    "Benchmark-injected sudden-spike event": [
+      "基准注入的突发尖峰事件",
+      "在平稳基线之外植入一个窄脉冲",
+      "在受控基准环境中模拟一次性外部冲击",
+      "归为瞬时冲击而非状态切换"
+    ],
+    "Benchmark-injected level-shift event": [
+      "基准注入的阶跃水平事件",
+      "一个持续性跳变把序列带到新的平稳基线",
+      "模拟不回落的突发结构性变化",
+      "识别其持续性，并在跳变后重置预期基线"
+    ],
+    "Benchmark-injected rising-drift event": [
+      "基准注入的上升漂移事件",
+      "在基线之上叠加单调正斜率",
+      "模拟持续渐进增长而非瞬时跳变",
+      "按长周期趋势跟踪，而不是对每一步报警"
+    ],
+    "Benchmark-injected falling-drift event": [
+      "基准注入的下降漂移事件",
+      "在基线之上叠加单调负斜率",
+      "在受控基准中模拟持续渐进下降",
+      "沿漂移方向外推，同时关注是否反转"
+    ],
+    "Benchmark-injected stable-cycle event": [
+      "基准注入的稳定周期事件",
+      "植入频率与振幅固定的周期振荡",
+      "模拟规律、可预测的环境或使用周期",
+      "针对周期偏离做检测，而不是把周期本身当异常"
+    ],
+    "Benchmark-injected drifting-cycle event": [
+      "基准注入的漂移周期事件",
+      "植入振幅或相位随时间演化的周期振荡",
+      "模拟时间或强度正在变化的周期",
+      "跟踪演化中的相位，而不是假设周期固定"
+    ],
+    "Benchmark-injected widening-band event": [
+      "基准注入的波幅走宽事件",
+      "在水平保持不变的情况下扩大波动带",
+      "模拟均值不变下的不稳定性上升",
+      "降低点预测置信度并放宽不确定区间"
+    ],
+    "Benchmark-injected narrowing-band event": [
+      "基准注入的波幅收窄事件",
+      "在水平保持不变的情况下压缩波动带",
+      "模拟均值不变下的趋稳过程",
+      "在趋稳序列上收紧常态带阈值"
+    ],
+    "Transient service fault / burst-load spike": [
+      "瞬时服务故障 / 突发负载尖峰",
+      "瞬时故障、GC 停顿、邻居干扰或突发流量把 KPI 远远推出常态带",
+      "SLO 短暂受险，但容量无需干预即恢复",
+      "按瞬时事件分诊，避免触发永久性重配置"
+    ],
+    "Deployment / scaling-induced baseline change": [
+      "发布/扩缩容引起的基线变化",
+      "版本发布、配置推送或自动扩缩容把 KPI 带到持续的新水平",
+      "服务运行在新常态，告警阈值必须随之调整",
+      "确认新水平健康后，重置告警基线"
+    ],
+    "Sustained resource-pressure build-up": [
+      "持续的资源压力累积",
+      "内存泄漏、磁盘写满或负载持续上升推动 KPI 单调升高",
+      "若漂移持续，容量耗尽概率上升",
+      "在 SLO 被击穿前扩容或重启泄漏组件"
+    ],
+    "Sustained load release": [
+      "持续的负载回落",
+      "流量持续从服务抽离，利用率稳步下降",
+      "低利用率可能意味着故障切换或需求流失而非恢复",
+      "先检查上游路由，再把下降解读为健康"
+    ],
+    "Regular diurnal workload cycle": [
+      "规律的昼夜负载周期",
+      "固定的昼夜用户周期形成稳定的 KPI 周期模式",
+      "周期性高峰属预期，不应触发呼叫",
+      "抑制周期性告警并围绕周期安排容量"
+    ],
+    "Workload cycle phase/amplitude drift": [
+      "负载周期相位/振幅漂移",
+      "新的用户地域或营业时间变化移动了日高峰的时间或大小",
+      "基于旧周期的高峰容量规划开始失准",
+      "重新整定周期预测与自动扩缩容时刻表"
+    ],
+    "Service instability / flapping": [
+      "服务不稳定 / 抖动",
+      "副本振荡、重试或限流使 KPI 波动带变宽",
+      "尾延迟与错误预算变得不可预测",
+      "先稳定控制回路，再做容量决策"
+    ],
+    "Service stabilisation after intervention": [
+      "干预后的服务趋稳",
+      "修复或流量平滑把波动带压缩",
+      "在趋稳的服务上预测重新变得可靠",
+      "锁定稳定配置并收紧常态带"
+    ],
+    "Momentary latch/enqueue contention burst": [
+      "瞬时闩锁/排队争用突发",
+      "短暂的锁争用事件使数据库等待时间突增",
+      "少量事务显著变慢，但吞吐随后恢复",
+      "检查阻塞会话；若为瞬时则无需存储操作"
+    ],
+    "Execution-plan / batch-schedule baseline change": [
+      "执行计划/批处理时刻表的基线变化",
+      "新的优化器计划或新排程作业使等待时间基线持续移动",
+      "受影响语句的稳态延迟发生变化",
+      "为新计划建立基线并调整维护窗口"
+    ],
+    "Growing I/O or contention pressure": [
+      "I/O 或争用压力增长",
+      "数据量增长或无索引工作负载使等待时间稳步上升",
+      "长查询逼近超时风险",
+      "在趋势击穿 SLA 前补充索引或存储 I/O"
+    ],
+    "Contention relief after tuning": [
+      "调优后的争用缓解",
+      "索引或隔离级别调整使等待时间稳步下降",
+      "恢复的余量改变了正常延迟预期",
+      "按改善后的基线重置告警阈值"
+    ],
+    "Regular batch/maintenance-window cycle": [
+      "规律的批处理/维护窗口周期",
+      "定时作业形成稳定的周期性等待模式",
+      "周期性变慢是计划内的，而非偶发",
+      "让监控日历与作业时刻表对齐"
+    ],
+    "Batch-schedule drift": [
+      "批处理时刻表漂移",
+      "作业改期使周期性等待的时间或振幅发生移动",
+      "旧的维护窗口假设不再成立",
+      "更新时刻表模型及依赖作业"
+    ],
+    "Unstable database load": [
+      "不稳定的数据库负载",
+      "竞争工作负载或存储抖动使等待时间带变宽",
+      "超时变得间歇性且难以复现",
+      "隔离工作负载并检查存储延迟方差"
+    ],
+    "Stabilised database load": [
+      "趋稳的数据库负载",
+      "工作负载合并使等待时间带变窄",
+      "延迟重新变得可预测",
+      "收紧常态带阈值"
+    ],
+    "Road-incident congestion burst": [
+      "道路事故拥堵脉冲",
+      "事故、抛锚或信号故障产生尖锐而短暂的拥堵脉冲",
+      "受影响走廊在事故期间行程时间骤增",
+      "派出事故响应并分流交通"
+    ],
+    "Persistent road-usage baseline change": [
+      "持续的道路使用基线变化",
+      "道路施工或新开通路线使交通量持续处于不同水平",
+      "该道路的正常流量形态在数天或数周内改变",
+      "为施工区更新信号方案与出行信息"
+    ],
+    "Rush-hour congestion build-up": [
+      "高峰拥堵累积",
+      "需求接近通行能力，交通量持续上升",
+      "密度逼近堵塞状态，瘫痪风险上升",
+      "启用匝道控制与信号优化"
+    ],
+    "Congestion clearing after the peak": [
+      "高峰后拥堵消散",
+      "需求回落，流量稳步恢复向自由流",
+      "走廊通行能力恢复",
+      "随状况改善解除分流路线"
+    ],
+    "Regular daily commute cycle": [
+      "规律的日常通勤周期",
+      "固定的早晚通勤节律每天重复",
+      "同一时段预计出现经常性拥堵",
+      "按通勤时刻表使用基准信号配时"
+    ],
+    "Commute pattern spreading or shifting": [
+      "通勤模式展宽或位移",
+      "学校时间、活动或远程办公比例变化使通勤在时间或宽度上移动",
+      "定周期信号方案开始过早或过晚启动",
+      "调整自适应信号时刻表"
+    ],
+    "Stop-and-go oscillating congestion": [
+      "走走停停的振荡拥堵",
+      "近饱和流在停与走之间交替",
+      "即使没有事故，行程时间可靠性也会崩塌",
+      "用可变限速稳定车流"
+    ],
+    "Free-flowing stable traffic": [
+      "自由流的稳定交通",
+      "需求远低于通行能力，车流平稳顺畅",
+      "可安全收紧事件检测阈值",
+      "安静监控，无需干预"
+    ],
+    "Viral-attention / news mention burst": [
+      "病毒式关注 / 新闻提及爆发",
+      "新闻或财报事件触发短暂的公众提及爆发",
+      "声誉与投资者关系团队面临短暂的关注高峰",
+      "先分诊舆情再决定是否回应"
+    ],
+    "Sustained chatter-baseline change": [
+      "持续的讨论基线变化",
+      "产品发布或持续运营活动把提及量推向新水平",
+      "常态监控阈值需要重新校准",
+      "按新常态重置基线预期"
+    ],
+    "Growing public attention": [
+      "持续增长的公众关注",
+      "不断发酵的事件推动提及量持续上升",
+      "关注随事件扩散而叠加",
+      "为持续增长准备传播能力"
+    ],
+    "Waning attention after the news cycle": [
+      "新闻周期后关注消退",
+      "事件老化，提及量稳步衰减",
+      "该议题正退出公众议程",
+      "逐步解除危机监控"
+    ],
+    "Regular posting-rhythm cycle": [
+      "规律的发帖节律周期",
+      "固定的日/周用户活跃带来稳定的周期性提及摆动",
+      "周期性高峰是常规受众行为",
+      "围绕预期高峰安排内容"
+    ],
+    "Posting-rhythm drift": [
+      "发帖节律漂移",
+      "平台变化或受众迁移移动了提及周期的时间",
+      "按旧时间训练的互动模型退化",
+      "重新估计受众活跃日历"
+    ],
+    "Event-driven erratic chatter": [
+      "事件驱动的剧烈讨论",
+      "正在进行的实时事件使提及量快速摆动",
+      "情绪信号变得嘈杂且反应化",
+      "在波动率平复前不要轻言趋势"
+    ],
+    "Calm baseline chatter": [
+      "平静的基线讨论",
+      "没有活跃事件时，提及量在狭窄稳定带内波动",
+      "仅需背景监控",
+      "保持安静期阈值收紧"
+    ],
+    "One-off auction cost shock": [
+      "一次性竞价成本冲击",
+      "竞品退出、出价错误或闪购需求使 CPM/CPC 短暂飙升",
+      "活动 ROAS 在短窗内被扭曲",
+      "改价前先核实，并把冲击窗排除出节奏控制"
+    ],
+    "Retargeting / budget baseline change": [
+      "再营销/预算基线变化",
+      "受众再营销或新预算使成本持续处于新水平",
+      "活动经济性运行在新的成本常态",
+      "按新基线重新计算 ROAS 目标"
+    ],
+    "Sustained campaign cost inflation": [
+      "持续的活动成本膨胀",
+      "竞争加剧推动 CPM/CPC 稳步上升",
+      "利润在活动期内逐步被侵蚀",
+      "逐步引入出价上限并更新创意"
+    ],
+    "Improving cost efficiency": [
+      "成本效率改善",
+      "相关性提升使竞价成本稳步下降",
+      "效率余量为放量提供空间",
+      "把节省的预算再投入规模化获客"
+    ],
+    "Regular weekly/daily auction cycle": [
+      "规律的周/日竞价周期",
+      "固定的广告主行为重复出稳定的周期性成本形态",
+      "预期的成本摆动跟随日历发生",
+      "按已知周期安排预算节奏"
+    ],
+    "Auction-cycle phase shift": [
+      "竞价周期相位移动",
+      "市场结构变化移动了高价时段的时间",
+      "基于旧时间的节奏规则会超支",
+      "重新拟合日内成本模型"
+    ],
+    "Unstable auction pricing": [
+      "不稳定的竞价定价",
+      "竞争性竞价战使成本波动带变宽",
+      "支出节奏变得不可靠",
+      "用自动化出价上限稳定支出"
+    ],
+    "Stable, calm auction pricing": [
+      "平稳安静的竞价定价",
+      "竞争缓解，成本落入狭窄区间",
+      "可预测的节奏支持激进规划",
+      "收紧异常检测阈值"
+    ],
+    "Frontal moisture/pressure excursion": [
+      "锋面湿度/气压偏移",
+      "过境锋面短暂把湿度或气压推到预期带之外",
+      "随之而来的是快速恢复的短时天气变化",
+      "留意后续的对流脉冲"
+    ],
+    "Air-mass regime change": [
+      "气团状态转换",
+      "锋面替换使站点持续处于新气团控制下",
+      "该时段站点逐日气候特征发生变化",
+      "在新气团上重置短期常态"
+    ],
+    "Sustained moistening/warming drift": [
+      "持续增湿/增暖漂移",
+      "风暴系统前的平流作用使湿度或温度稳步上升",
+      "降雨风险随增湿逐步增大",
+      "随漂移继续提升降雨准备等级"
+    ],
+    "Post-frontal drying/cooling drift": [
+      "锋后变干/转冷漂移",
+      "锋后高压使站点稳步变干转冷",
+      "稳定天气概率增大",
+      "解除降水预警"
+    ],
+    "Regular diurnal cycle": [
+      "规律的日变化周期",
+      "太阳辐射驱动稳定的昼夜振荡",
+      "温湿度极值保持可预测",
+      "预报采用气候态日变化时间"
+    ],
+    "Diurnal-cycle amplitude/phase drift": [
+      "日变化振幅/相位漂移",
+      "云况或季节变化使日周期发生移动",
+      "极值的气候态时间发生漂移",
+      "调整日变化预报模板"
+    ],
+    "Unsettled, rapidly fluctuating conditions": [
+      "不稳定、快速波动的天气",
+      "阵雨气团在晴雨间快速交替",
+      "单窗预报应给予低置信度",
+      "发布概率化、高频更新的预报"
+    ],
+    "Stable, uniform high-pressure conditions": [
+      "稳定均一的高压天气",
+      "阻塞高压使天气状况近乎不变",
+      "持续性预报置信度高",
+      "采用稳态预报"
+    ],
+    "Simulated short-lived usage burst": [
+      "模拟的短时用量爆发",
+      "促销或天气事件注入一个狭窄的需求脉冲",
+      "用于检验对暂时性需求脉冲的检测",
+      "归为瞬时脉冲而非新基线"
+    ],
+    "Simulated persistent usage step change": [
+      "模拟的持续用量阶跃",
+      "结构性变化使用量永久移到新水平",
+      "规划假设必须采用变化后的水平",
+      "重置容量规划基线"
+    ],
+    "Simulated sustained usage growth": [
+      "模拟的持续用量增长",
+      "逐步普及推动用量单调上升",
+      "容量需求随时间叠加",
+      "沿漂移方向规划容量"
+    ],
+    "Simulated sustained usage decline": [
+      "模拟的持续用量下降",
+      "流失或季节结束使用量稳步下降",
+      "收入与容量预测必须跟随下降",
+      "向下调整资源配置"
+    ],
+    "Simulated stable daily cycle": [
+      "模拟的稳定日周期",
+      "固定的昼夜需求节律稳定重复",
+      "经常性高峰是配对场景的一部分",
+      "相对周期检测偏离"
+    ],
+    "Simulated cycle-timing change": [
+      "模拟的周期时间变化",
+      "配对两半之间周期振幅或相位发生变化",
+      "比较问题的关键正是改变了的节律",
+      "识别变化的是周期的哪个属性"
+    ],
+    "Simulated erratic demand": [
+      "模拟的不稳定需求",
+      "需求在不断展宽的带内波动",
+      "短期预测可靠性下降",
+      "增加安全库存与缓冲"
+    ],
+    "Simulated smoothed demand": [
+      "模拟的平滑需求",
+      "需求落入狭窄波动带",
+      "可以收紧预测",
+      "降低安全缓冲"
+    ],
+    "Verified rainfall within the next 24 hours": [
+      "未来 24 小时内已核实有降雨",
+      "湿润的锋面或对流系统产生了可测量降雨",
+      "预测任务的有雨分支得到确认",
+      "维持降水预警"
+    ],
+    "Verified dry 24-hour window (no rainfall)": [
+      "已核实的 24 小时无雨窗口",
+      "稳定高压使湿度保持在触雨状态之下",
+      "无雨分支确认了干旱预报",
+      "解除降雨预警"
+    ],
+    "Significant index rally beyond the +threshold": [
+      "超过正阈值的显著指数上涨",
+      "预测窗口内出现持续正向走势",
+      "任务的显著上涨分支得到确认",
+      "证据链支持风险偏好型仓位"
+    ],
+    "Significant index sell-off beyond the -threshold": [
+      "超过负阈值的显著指数抛售",
+      "预测窗口内出现持续负向走势",
+      "显著下跌分支得到确认",
+      "证据链支持防御型仓位"
+    ],
+    "Neutral consolidation within the threshold band": [
+      "阈值带内的中性盘整",
+      "没有方向性走势超过显著性阈值",
+      "中性分支得到确认，事件检测器应保持沉默",
+      "避免对阈值内噪声过度交易"
+    ],
+    "Influenza rate exceeds the historical average": [
+      "流感率超过历史均值",
+      "疫情波推动该比率越过历史参照",
+      "监测任务的升级分支得到确认",
+      "启动公共卫生响应"
+    ],
+    "Rate remains below the historical average": [
+      "比率仍低于历史均值",
+      "活跃度保持在预期的非疫情带内",
+      "监测维持在常规级别",
+      "保持例行监控"
+    ]
+  },
+  "zh_outcome_distractors": {
+    "weather_rain": [
+      "站点传感器中断 / 数据缺失缺口",
+      "站点维护校准窗口",
+      "未被测量到的夜间霜冻事件"
+    ],
+    "finance": [
+      "交易停牌 / 交易所闭市",
+      "无行情变化的数据馈送错误",
+      "阈值内的均值回归小抖动"
+    ],
+    "healthcare": [
+      "没有真实病例增加的上报积压",
+      "实验室传感器重新校准",
+      "为期一周的文书更正"
+    ],
+    "generic": [
+      "没有水平位移的持续吞吐增长",
+      "没有状态变化的规则季节周期",
+      "没有持续结果位移的高方差时段",
+      "没有持续后果的瞬时单点抖动",
+      "一个观测窗内即反转的流量下降",
+      "与目标结果无关的维护性回落",
+      "政策变化延迟生效、当前窗口无状态切换",
+      "无关早前事件后的正常恢复",
+      "没有方向性变化的背景噪声上升"
+    ]
+  },
+  "zh_phrases": {
+    "sudden spike outlier": "瞬时尖峰突增",
+    "level shift outlier": "持续性水平位移",
+    "upward trend": "持续上升趋势",
+    "downward trend": "持续下降趋势",
+    "fixed seasonality": "稳定的周期性振荡",
+    "shifting seasonality": "振幅随时间变化的季节性振荡",
+    "increased volatility": "波动率放大",
+    "decreased volatility": "波动率收窄"
+  },
+  "zh_roles": {
+    "current": "当前锚点",
+    "proximal": "近端前兆",
+    "historical": "历史对照"
+  }
+}

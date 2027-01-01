@@ -1,0 +1,38 @@
+STREAMTSQA public sample
+========================
+
+This directory contains a partial STREAMTSQA demonstration sample and the
+paper evaluation sets for understanding, reasoning, and prediction. It is
+not the full STREAMTSQA-109K collection of 109,498 questions.
+
+The sample remains subject to the original licenses of its source
+datasets. The repository MIT license covers original TimeAutoMem code
+and does not relicense these traces.
+
+Released files
+--------------
+
+events.jsonl, memory_events.jsonl, understanding.jsonl, reasoning.jsonl,
+and prediction.jsonl contain derived STREAMTSQA items and traces from
+sources that allow redistribution with attribution:
+
+- TSQA, Apache License 2.0
+- ChatTS evaluation data, CC BY 4.0, with attribution to ChatTS, NAB,
+  Weather, Oracle, and AIOps
+- NAB, MIT, Copyright 2014-2024 Numenta Inc.
+- Oracle system metrics, CC BY 4.0, Li, Zeyan, Zenodo 2022
+- AIOps KPI, MIT, Copyright (c) 2021 NetManAIOps_KAD
+- Jena Weather / WeatherQA, attributed to the Max Planck Institute for
+  Biogeochemistry, Jena; ChatTS records CC BY 4.0
+- MCQ2 / TSandLanguage, MIT, Copyright (c) 2022 Behavioral Data Science Group
+
+Derived ChatTS, Oracle, and Weather items are released under CC BY 4.0.
+See ../NOTICE.
+
+Source traces that cannot be redistributed
+-----------------------------------------
+
+A minority of prediction source traces remain under their original terms
+and are not included here. For those items, derived question identifiers,
+window indices, and labels are provided so that holders of the source
+datasets can rebuild the evaluation subsets. See RECONSTRUCTION.md.

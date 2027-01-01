@@ -1,0 +1,322 @@
+[
+  {
+    "name": "SWaT",
+    "year": "2016",
+    "venue": "CySWATER / SANS 2016 (Mathur & Tippenhauer)",
+    "task": "multivariate ICS event detection",
+    "link": "https://itrust.sutd.edu.sg/itrust-labs_datasets/dataset_info/",
+    "note": "Secure Water Treatment testbed: 51 networked sensors/actuators under normal operation and injected attack scenarios.",
+    "relation_en": "Not used in the paper; cited as the canonical reference for multivariate monitoring streams with sparse, explicitly injected failure events, which our constructed prediction streams emulate.",
+    "relation_zh": "论文未直接使用；作为「多变量监控流 + 稀疏注入故障事件」的经典参照，我们构造的预测流采用了同类稀疏故障设定。"
+  },
+  {
+    "name": "NAB (Numenta Anomaly Benchmark)",
+    "year": "2017",
+    "venue": "Neurocomputing 262:134-147 (Ahmad et al. 2017)",
+    "task": "streaming anomaly detection / reasoning",
+    "link": "https://github.com/numenta/NAB",
+    "note": "Labelled real-world operational streams: AWS API servers, online advertising, real-time traffic, NYC taxi, Twitter, server temperature.",
+    "relation_en": "Direct source of the reasoning-task clues: the ChatTS NAB subset (103 windows) supplies real operational series embedded as sparse events, with the original metric name kept on every channel.",
+    "relation_zh": "推理任务线索的直接来源：经 ChatTS 提供的 NAB 子集（103 个窗口）作为真实运维序列，以稀疏事件嵌入，各通道保留原始指标名。"
+  },
+  {
+    "name": "SMAP / MSL",
+    "year": "2018",
+    "venue": "KDD 2018 (Hundman et al.)",
+    "task": "multivariate telemetry event detection",
+    "link": "https://github.com/khundman/telemanom",
+    "note": "NASA spacecraft telemetry: 55/27 multivariate channels with expert-labelled anomalous command-response events.",
+    "relation_en": "Not used; cited as the standard benchmark motivating multivariate, channel-aligned sparse event annotation rather than per-point labels.",
+    "relation_zh": "论文未使用；作为多变量、通道对齐的稀疏事件标注标准基准被引用，支撑我们按变量通道标注事件的设计。"
+  },
+  {
+    "name": "SMD (Server Machine Dataset)",
+    "year": "2019",
+    "venue": "AAAI 2019 (Su et al.)",
+    "task": "multivariate server-KPI anomaly detection",
+    "link": "https://github.com/NetManAIOps/OmniAnomaly",
+    "note": "28 machines x 38 KPI metrics over five weeks, with operator-labelled failure intervals.",
+    "relation_en": "Not used; closest public analogue to our multivariate AIOps reasoning stream (named KPI channels, sparse failure intervals) and the evidence for realistic event density in cloud monitoring.",
+    "relation_zh": "论文未使用；与我们的多变量 AIOps 推理流（具名 KPI 通道、稀疏故障区间）最为接近，也为云监控的真实事件密度提供依据。"
+  },
+  {
+    "name": "PSM",
+    "year": "2021",
+    "venue": "CIKM 2021 (Abdulaal et al., eBay)",
+    "task": "multivariate service-metric anomaly detection",
+    "link": "https://github.com/eBay/RANSynCoders",
+    "note": "Pooled server metrics from eBay: 25 features with real production anomaly labels.",
+    "relation_en": "Not used; cited to justify the near-flat quiet background versus salient event contrast adopted in our constructed streams.",
+    "relation_zh": "论文未使用；用于佐证我们构造流采用的「近似平坦安静背景 vs 显著事件」对比符合真实服务指标的形态。"
+  },
+  {
+    "name": "Oracle fault-localization data",
+    "year": "2022a",
+    "venue": "ESEC/FSE 2022 (Li et al. 2022a, pp. 996-1008)",
+    "task": "multivariate DB metrics / recurring-failure localization",
+    "link": "https://doi.org/10.1145/3540250.3549094",
+    "note": "Oracle system metrics (up to 25 wait-event channels per window) with recurring failure cases in online service systems.",
+    "relation_en": "Direct reasoning-task source via the ChatTS Oracle subset: each clue window carries 25 named database metrics on one multivariate stream.",
+    "relation_zh": "经 ChatTS Oracle 子集直接用于推理任务：每个线索窗口在同一条多变量流上承载 25 个具名数据库指标通道。"
+  },
+  {
+    "name": "AIOps benchmark",
+    "year": "2022b",
+    "venue": "arXiv:2208.03938 (Li et al. 2022b)",
+    "task": "large-scale real-world AIOps KPI monitoring",
+    "link": "https://arxiv.org/abs/2208.03938",
+    "note": "Large-scale real-world benchmark datasets for AIOps: KPI curves from production Internet services.",
+    "relation_en": "Direct reasoning-task source (ChatTS AIOps subset; 14 KPI windows) and the basis of the constructed multivariate AIOps prediction stream.",
+    "relation_zh": "直接用于推理任务（ChatTS AIOps 子集，14 个 KPI 窗口），并作为构造多变量 AIOps 预测流的基础。"
+  },
+  {
+    "name": "MCQ2 (TSandLanguage)",
+    "year": "2024",
+    "venue": "arXiv:2404.11757 (Merrill et al. 2024)",
+    "task": "comparison reasoning over paired series",
+    "link": "https://github.com/behavioral-data/TSandLanguage",
+    "note": "100 LLM-generated paired simulated scenarios with comparison questions; the paper samples 100 questions and excludes MCQ1/etiology/forecasting.",
+    "relation_en": "Direct reasoning-task source: each paired scenario becomes the two channels (original vs updated) of one multivariate comparison clue.",
+    "relation_zh": "直接用于推理任务：每组配对场景构成一条多变量流上的两个通道（原始 vs 更新），对应一条对比推理线索。"
+  },
+  {
+    "name": "ChatTS",
+    "year": "2025",
+    "venue": "VLDB 2025, pp. 2385-2398 (Xie et al. 2025)",
+    "task": "understanding + real-world reasoning (489 QA pairs)",
+    "link": "https://arxiv.org/abs/2412.03104",
+    "note": "Synthetic attribute series plus real-world sets (AIOps, NAB, Oracle, Weather) with inductive/deductive/causal QA; also the ChatTS-14B backbone.",
+    "relation_en": "Primary reasoning-task provider: 489 QA pairs and the real-world windows; our five reasoning streams (incl. the 17-metric WeatherQA stream) are all derived from its subsets.",
+    "relation_zh": "推理任务主要来源：489 条问答与真实窗口；五条推理流（含 17 指标的 WeatherQA 多变量流）均派生自其子集。"
+  },
+  {
+    "name": "TSQA / Time-MQA",
+    "year": "2025",
+    "venue": "ACL 2025 (Wang et al. 2025a)",
+    "task": "temporal pattern understanding",
+    "link": "https://huggingface.co/datasets/ChengsenWang/TSQA",
+    "note": "12,000 labelled samples with eight temporal patterns at lengths {64,128,256,512}; batch segments, not streaming.",
+    "relation_en": "Direct understanding-task source: two labelled benchmark segments plus one ChatTS-style synthetic component per pattern x length cell (8 patterns x 4 lengths {64,128,256,512} x 3 = 96 segments, 23,040 points) are interleaved into one dense univariate stream (global view > 20,833 timesteps) to test streaming detection over all cells; also feeds the constructed TSQA multivariate prediction stream.",
+    "relation_zh": "理解任务的直接来源：每个（模式 × 长度）格子取 2 个 TSQA 标注基准片段加 1 个 ChatTS 式合成组件（8 模式 × 4 长度 {64,128,256,512} × 3 = 96 段、23,040 点）交错密铺为一条单变量长流（全局视图超过 20,833 timesteps），检验所有格子上的流式检测能力；同时用于构造多变量 TSQA 预测流。"
+  },
+  {
+    "name": "TimeCAP",
+    "year": "2025",
+    "venue": "AAAI 2025, pp. 18082-18090 (Lee et al. 2025)",
+    "task": "weather / finance / healthcare event prediction",
+    "link": "https://github.com/geon0325/TimeCAP",
+    "note": "Event-prediction datasets (NY/SF/Houston weather, S&P 500, Nikkei 225, influenza mortality) with verified ground-truth query labels.",
+    "relation_en": "Direct prediction-task source and the architecture-matched dual-agent baseline: six of its datasets are kept as untouched real multivariate streams with 1-2 verified query points each.",
+    "relation_zh": "预测任务的直接来源，也是架构对等的双智能体基线：其中六个数据集保持为未经改动的真实多变量流，每流仅 1–2 个已核实的查询标注点。"
+  },
+  {
+    "name": "TimeART / TimeToolBench",
+    "year": "2026a",
+    "venue": "arXiv:2601.13653 (Wu et al. 2026)",
+    "task": "agentic TSQA with tool augmentation (ReAct trajectories)",
+    "link": "https://arxiv.org/abs/2601.13653",
+    "note": "A fully agentic data scientist for TSQA that fuses out-of-the-box analytical tools with LLM reasoning; TimeToolBench offers 100k expert ReAct-style tool-use trajectories with a four-stage training strategy.",
+    "relation_en": "Not used; main design reference for the planned operator-code evaluation track: its tool-invocation protocol motivates asking agents to write streaming pattern-detection operators, and its trajectory format informs executable, tool-grounded scoring.",
+    "relation_zh": "未直接使用；是规划中「算子代码能力」评测轨道的主要参照：其工具调用协议启发我们要求智能体编写流式模式检测算子，其轨迹格式也为可执行、工具落地的评分方式提供参考。"
+  },
+  {
+    "name": "TSAQA",
+    "year": "2026b",
+    "venue": "GEM Workshop @ ACL 2026 (Jing et al. 2026; arXiv:2601.23204)",
+    "task": "unified time series analysis QA (6 tasks, 13 domains, 210k samples)",
+    "link": "https://arxiv.org/abs/2601.23204",
+    "note": "Unified benchmark over anomaly detection, classification, characterization, comparison, data transformation and temporal relationship, in TF / MC / puzzling (PZ) formats; 210k samples across 13 domains.",
+    "relation_en": "Not used; reference for the task taxonomy and closed-form answer formats behind our gradeable clue QA (single/multi choice, true-false, text) and for positioning streaming pattern clues against static TSQA.",
+    "relation_zh": "未直接使用；其任务分类与封闭式答案格式（判断 / 选择 / 谜题）为我们可判题线索问答（单选 / 多选 / 判断 / 文本）的设计参照，也用于对照流式模式线索与静态 TSQA 的定位差异。"
+  },
+  {
+    "name": "TimeSeriesExamAgent",
+    "year": "2026c",
+    "venue": "arXiv:2604.10291 (2026)",
+    "task": "scalable template-based time series reasoning exams",
+    "link": "https://arxiv.org/abs/2604.10291",
+    "note": "A domain-agnostic agent that generates verifiable time-series exam questions from rule-based templates computing correct answers from (series, labels) pairs, with iterative LLM-verified refinement.",
+    "relation_en": "Not used; reference for our answer_evidence protocol: rule-computed, interval-grounded answers keyed to (window, variable, pattern), and for future large-scale expansion of the clue bank.",
+    "relation_zh": "未直接使用；其「按模板从（序列，标签）规则计算答案」的做法是我们 answer_evidence 证据协议（窗口 + 变量 + 模式、规则可判）以及未来大规模扩充线索库的参考。"
+  },
+  {
+    "name": "TS-Skill",
+    "year": "2026d",
+    "venue": "arXiv:2605.24703 (Han et al. 2026)",
+    "task": "skill-based signal-level TSQA diagnosis",
+    "link": "https://arxiv.org/abs/2605.24703",
+    "note": "Controlled benchmark that diagnoses signal-level analytical skills - patterns at different scales, at specific time locations, or across separated intervals - with multi-phase verification.",
+    "relation_en": "Not used; strong conceptual support for our clue design: each pattern clue is a precisely located signal-level skill probe, and the four segment lengths mirror its multi-scale diagnostics.",
+    "relation_zh": "未直接使用；为线索设计提供有力的理念支撑：每条模式线索都是位置精确的信号级能力探针，四种片段长度也对应其多尺度诊断思想。"
+  },
+  {
+    "name": "IRTS-ToolBench",
+    "year": "2026e",
+    "venue": "arXiv:2606.15107 (Chen et al. 2026)",
+    "task": "irregular TSQA via tool-grounded reasoning (1,700 questions)",
+    "link": "https://arxiv.org/abs/2606.15107",
+    "note": "1,700 questions over 10 task types across 13 domains for irregular univariate TSQA, with a 30-tool library (7 irregularity operators + 23 analytical tools) and a reproducible evaluation protocol.",
+    "relation_en": "Not used; reference for sparse/event-triggered stream semantics and for the operator-tool library layout (irregularity operators + analytical tools) planned for the code-ability evaluation track.",
+    "relation_zh": "未直接使用；其稀疏 / 事件触发的流语义，以及「不规则化算子 + 分析工具」的30 工具库组织方式，是代码能力评测轨道工具库设计的参考。"
+  },
+  {
+    "name": "IBTrACS",
+    "year": "1842",
+    "venue": "NOAA NCEI / WMO Global Data Center (records 1842 - present, ongoing)",
+    "task": "global tropical-cyclone best-track archive (event labels)",
+    "link": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+    "note": "Global tropical-cyclone best tracks back to 1842: position, maximum wind and central pressure every 3-6 h, system-nature/landfall tags and multi-agency observations.",
+    "relation_en": "Not used; a real historical event-label layer time-aligned to meteorological or pressure/wind monitoring streams: each track is an interval-bounded event with intensity milestones for QA synthesis.",
+    "relation_zh": "论文未直接使用；可作为真实历史事件标签层，按时间对齐到气象 / 风压监测流：每条路径都是带区间与强度节点的事件，用于线索问答合成。"
+  },
+  {
+    "name": "NOAA Storm Events Database",
+    "year": "1950",
+    "venue": "NOAA NCEI (records Jan 1950 - present, ongoing)",
+    "task": "severe-weather event registry (labels for weather streams)",
+    "link": "https://www.ncei.noaa.gov/stormevents/",
+    "note": "Official NWS severe-weather records - tornadoes since 1950, thunderstorm wind/hail since 1955, the full ~48 event types standardized since 1996 - with county-level begin/end times, damage metrics and text narratives; bulk CSV download.",
+    "relation_en": "Not used; not a numeric stream itself, but the real historical event-label layer that can be time-aligned to weather streams (e.g. Jena/Weather2K), supplying ground-truth event intervals for clue QA synthesis.",
+    "relation_zh": "论文未直接使用；本身不是数值流，但可作为真实历史事件标签层，按时间对齐到气象流（如 Jena / Weather2K），为线索问答合成提供真实事件区间真值。"
+  },
+  {
+    "name": "1998 FIFA World Cup Web logs",
+    "year": "2000a",
+    "venue": "IEEE Network 14(3), 2000 (Arlitt & Jin, HP Labs)",
+    "task": "web-server access-log workload characterization",
+    "link": "https://ita.ee.lbl.gov/html/contrib/WorldCup.html",
+    "note": "All 1,352,804,107 requests to the 1998 FIFA World Cup web site between Apr 30 and Jul 26, 1998 (Internet Traffic Archive): per-request timestamp, client/object id, response size and status, including famous flash-crowd surges.",
+    "relation_en": "Not used; candidate web-monitoring clue source: real flash-crowd intervals are historical event clues (request-rate spikes/level shifts) for synthesizing traffic reasoning QA; also the workload replayed by Exathlon, linking web and system monitoring evidence.",
+    "relation_zh": "论文未直接使用；拟作为网页监控线索源：真实 flash crowd 突发区间即是历史事件线索（请求速率尖峰 / 阶跃），可合成流量推理问答；它也是 Exathlon 重放的负载，可串联网页与系统两侧证据。"
+  },
+  {
+    "name": "Jena Climate",
+    "year": "2009",
+    "venue": "Max Planck Inst. for Biogeochemistry weather station, Jena (records 2009-2016)",
+    "task": "multivariate meteorological monitoring",
+    "link": "https://www.bgc-jena.mpg.de/wetter/",
+    "note": "14 meteorological quantities (temperature, pressure, humidity, wind, etc.) recorded every 10 minutes at one station, Jan 2009 - Dec 2016.",
+    "relation_en": "Not used; candidate weather-monitoring clue source: a long continuous multivariate stream onto which real episodes (cold waves, storms, seasonal shifts) can be aligned as historical clues for QA synthesis.",
+    "relation_zh": "论文未直接使用；拟作为天气监控线索源：长程连续多变量流，可将真实天气过程（寒潮、风暴、季节转换）对齐为历史线索，在其上合成问答。"
+  },
+  {
+    "name": "DBSeer (OLTP resource models)",
+    "year": "2013",
+    "venue": "SIGMOD 2013 (Mozafari, Curino, Jindal & Madden)",
+    "task": "DB monitoring / OLTP resource & bottleneck modeling",
+    "link": "https://www.semanticscholar.org/paper/97f2a8faf77dac741a22cdca84ffdf139a3775ab",
+    "note": "Per-transaction-type resource consumption models for highly-concurrent OLTP workloads, with workload traces, bottleneck and throughput prediction.",
+    "relation_en": "Not used; candidate database-monitoring clue source: transaction-type resource profiles and bottleneck labels supply real historical determinants (e.g. lock/IO contention -> throughput collapse) onto which reasoning QA can be synthesized.",
+    "relation_zh": "论文未直接使用；拟作为数据库监控线索源：按事务类型的资源画像与瓶颈标签可提供真实历史判定证据（如锁 / IO 争抢 → 吞吐骤降），在其上合成推理问答。"
+  },
+  {
+    "name": "Exathlon",
+    "year": "2021b",
+    "venue": "PVLDB 14(11):2613-2626 (Jacob et al. 2021)",
+    "task": "explainable anomaly detection on Spark streaming traces",
+    "link": "https://github.com/exathlonbenchmark/exathlon",
+    "note": "10 Spark streaming apps on a 4-node cluster, 93 repeated executions (59 undisturbed / 34 disturbed), 2,283 metrics sampled every second; 87 injected anomaly instances of 6 types (bursty/stalled input, CPU contention, driver/executor failure), each with root-cause and extended-effect interval labels; input workload replays WorldCup'98 logs.",
+    "relation_en": "Not used; candidate system-monitoring clue source: the labelled root-cause interval plus extended-effect interval are exactly real historical event clues with propagation semantics, on which reasoning questions can be synthesized.",
+    "relation_zh": "论文未直接使用；拟作为系统监控线索源：其标注的「根因区间 + 扩散影响区间」正是带传播语义的真实历史事件线索，可在其上合成推理问答。"
+  },
+  {
+    "name": "RCAEval",
+    "year": "2025d",
+    "venue": "WWW 2025 (Pham et al.; doi:10.1145/3701716.3715290)",
+    "task": "microservice failure root-cause analysis",
+    "link": "https://github.com/phamquiluan/RCAEval",
+    "note": "9 datasets with 735 real failure cases across 3 microservice systems (Online Boutique, Sock Shop, Train Ticket), 11 fault types (cpu/mem/disk/delay/loss/socket/code-level); multi-source telemetry (up to 376 metric channels + logs + traces) with root-cause service/indicator labels.",
+    "relation_en": "Not used; candidate system-monitoring clue source: fault-injection timestamps and annotated root-cause indicators align with our event-window determinants, enabling synthesized evidence-grounded reasoning QA over real telemetry.",
+    "relation_zh": "论文未直接使用；拟作为系统监控线索源：故障注入时间戳与标注的根因指标与我们的事件窗口行列式天然对齐，可在真实遥测流上合成证据绑定的推理问答。"
+  },
+  {
+    "name": "Beijing Multi-Site Air-Quality",
+    "year": "2017b",
+    "venue": "UCI ML Repository id 501 (donated 2019; Zhang et al., Proc. R. Soc. A 2017; doi:10.24432/C5RK5G)",
+    "task": "multivariate urban air-quality monitoring",
+    "link": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+    "note": "Hourly data from 12 nationally-controlled sites, Mar 2013 - Feb 2017 (420,768 instances): 6 pollutants (PM2.5/PM10/SO2/NO2/CO/O3) plus 6 meteorological variables.",
+    "relation_en": "Not used; candidate environmental-monitoring clue source: real pollution episodes together with meteorological covariates provide cross-channel causal clues (e.g. wind/stagnation -> PM2.5 surge) for synthesized reasoning QA.",
+    "relation_zh": "论文未直接使用；拟作为环境监控线索源：真实污染过程叠加气象协变量，可提供跨通道因果线索（如风 / 逆温停滞 → PM2.5 飙升），用于合成推理问答。"
+  },
+  {
+    "name": "Weather2K",
+    "year": "2023a",
+    "venue": "AISTATS 2023, PMLR 206:2704-2722 (Zhu et al.; arXiv:2302.10493)",
+    "task": "multivariate spatio-temporal surface-station forecasting",
+    "link": "https://github.com/Xun-Zhu/weather2k",
+    "note": "Open Weather2K-R release: 1,866 Chinese ground weather stations, 10 meteorological factors (+3 position constants), 13,632 3-hourly steps per station (Jan 2017 - Aug 2021).",
+    "relation_en": "Not used; candidate weather-monitoring reasoning source: dense multi-station, multi-factor real observations support cross-station historical event clues (fronts, heatwaves, precipitation) onto which QA can be synthesized.",
+    "relation_zh": "论文未直接使用；拟作为天气监控推理线索源：密集多站、多因子真实观测可支持跨站点历史事件线索（锋面、热浪、降水），在其上合成问答。"
+  },
+  {
+    "name": "U.S. Drought Monitor (USDM)",
+    "year": "2000b",
+    "venue": "NOAA / USDA / NDMC weekly product (published since 2000, ongoing)",
+    "task": "weekly drought-severity event registry (labels for weather streams)",
+    "link": "https://droughtmonitor.unl.edu/",
+    "note": "Weekly expert-consensus drought maps (D0-D4 severity categories) as area/time polygons, with duration, transition and area statistics.",
+    "relation_en": "Not used; a slowly-evolving event-label layer (multi-week onset/recovery intervals) alignable to long meteorological streams, supplying real ground-truth events beyond point anomalies for QA.",
+    "relation_zh": "论文未直接使用；可作为缓变型事件标签层（持续数周的起止 / 缓解区间）对齐到长气象流，提供尖峰之外的真实事件真值用于问答合成。"
+  },
+  {
+    "name": "IEM Watches/Warnings/Advisories (VTEC)",
+    "year": "2005",
+    "venue": "Iowa Environmental Mesonet (NWS VTEC archive, operational)",
+    "task": "severe-weather warning polygons (forward-looking lead signals)",
+    "link": "https://mesonet.agron.iastate.edu/vtec/",
+    "note": "Archived NWS watch/warning/advisory products with phenomenon/significance codes, VTEC begin/end times, area polygons and PDS extreme-risk flags.",
+    "relation_en": "Not used; a forward-looking event layer: warning issuance precedes storm impact on weather streams, enabling lead/lag reasoning clues (warning -> measured response) for QA synthesis.",
+    "relation_zh": "论文未直接使用；可作为前瞻事件层：警报发布先于风暴对气象流的冲击，天然支持「预警 → 实测响应」的超前 / 滞后推理线索与问答合成。"
+  },
+  {
+    "name": "Backblaze Drive Stats",
+    "year": "2013b",
+    "venue": "Backblaze operational data release (per-drive daily, 2013 - present)",
+    "task": "hard-drive failure prediction from SMART monitoring signals",
+    "link": "https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data",
+    "note": "Per-drive daily CSV records over hundreds of thousands of drives, with a failure flag and raw/normalized SMART attributes.",
+    "relation_en": "Not used; candidate infrastructure-monitoring clue source: sparse failure events over long SMART indicator streams are real lead-time clues (early SMART deviations -> drive failure) for QA.",
+    "relation_zh": "论文未直接使用；拟作为基础设施监控线索源：长 SMART 指标流上的稀疏故障事件即是真实的超前线索（SMART 早期偏移 → 硬盘故障），可在其上合成问答。"
+  },
+  {
+    "name": "DBSherlock",
+    "year": "2016b",
+    "venue": "SIGMOD 2016, pp. 1599-1614 (Yoon, Niu & Mozafari; doi:10.1145/2882903.2915218)",
+    "task": "DB performance diagnosis with causal anomaly labels",
+    "link": "https://doi.org/10.1145/2882903.2915218",
+    "note": "TPC-C/TPC-E monitoring traces (hundreds of statistics/configurations) with 11 injected causal anomaly classes, exact normal/abnormal time-window indexes and controlled injection parameters.",
+    "relation_en": "Not used; candidate database-monitoring clue source: causal anomaly classes with precise interval indexes give real event-window determinants for synthesized evidence-grounded reasoning QA.",
+    "relation_zh": "论文未直接使用；拟作为数据库监控线索源：因果异常类别加精确时间窗索引提供了真实事件窗口行列式，可合成证据绑定的推理问答。"
+  },
+  {
+    "name": "DBPA",
+    "year": "2023b",
+    "venue": "Proc. ACM Manag. Data 1(1), Article 72 (Huang et al. 2023; doi:10.1145/3588926)",
+    "task": "transactional-DB performance anomaly benchmark",
+    "link": "https://doi.org/10.1145/3588926",
+    "note": "Nine common performance anomalies (lock wait, missing index, IO saturation, Vacuum, etc.) with executable reproduction procedures, normal/anomalous monitoring data across environments and a compound-anomaly generator.",
+    "relation_en": "Not used; candidate database-monitoring clue source: reproducible injection procedures and their timestamps yield labelled root-cause windows on real DB metrics, onto which reasoning QA can be synthesized.",
+    "relation_zh": "论文未直接使用；拟作为数据库监控线索源：可执行复现流程与注入时间戳在真实数据库指标上给出带标签的根因窗口，可在其上合成推理问答。"
+  },
+  {
+    "name": "PetShop",
+    "year": "2023c",
+    "venue": "arXiv:2311.04806 (Hardt et al., Amazon Research 2023)",
+    "task": "SLO-aware microservice performance monitoring",
+    "link": "https://github.com/amazon-science/petshop-root-cause-analysis",
+    "note": "A 41-component microservice application (databases, load balancers, queues); latency/requests/availability metrics at 5-minute resolution, explicit SLOs and 68 timestamped injected issues (overload, memory leak, CPU hog, misconfiguration).",
+    "relation_en": "Not used; candidate service-monitoring clue source: timestamped issue injections plus explicit SLO thresholds bind SLO-violation verdicts to measurable windows, matching our determinant protocol.",
+    "relation_zh": "论文未直接使用；拟作为服务监控线索源：带时间戳的问题注入与显式 SLO 门限把「SLO 违规」判定绑定到可重测窗口，与我们的行列式协议直接对应。"
+  },
+  {
+    "name": "Cloud Incident Reports (AWS/Azure/GCP)",
+    "year": "2026f",
+    "venue": "ICPE Companion 2026 WIP (Chu et al.; arXiv:2603.16818)",
+    "task": "cloud-incident / postmortem text corpus",
+    "link": "https://github.com/atlarge-research/llm-cloud-incident-extraction",
+    "note": "Cleaned text of ~3,000 AWS/Azure/GCP incident reports (2016-2024) with structured annotations of service, region, timing, user symptom and root cause.",
+    "relation_en": "Not used; a textual historical-event layer: incident start/end and root-cause narratives can be aligned to system-monitoring streams as real labels and semantics for clue QA synthesis.",
+    "relation_zh": "论文未直接使用；可作为文本化历史事件层：事故起止与根因叙述可对齐到系统监控流，作为真实标签与语义来源，支撑线索问答合成。"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "background_pattern_zh": "无模式（安静基线）",
+  "dense_pattern_zh": "模式序列（基准片段密铺）",
+  "pattern_zh": {
+    "sudden spike outlier": "突发尖峰异常模式",
+    "level shift outlier": "阶跃水平异常模式",
+    "upward trend": "上升趋势模式",
+    "downward trend": "下降趋势模式",
+    "fixed seasonality": "固定季节性模式",
+    "shifting seasonality": "漂移季节性模式",
+    "increased volatility": "波动率增大模式",
+    "decreased volatility": "波动率减小模式"
+  },
+  "gate_zh": {
+    "sudden spike outlier": "最大 |z| ≥ 3.5（离群尖峰门限）",
+    "level shift outlier": "阶跃分 ≥ 1.2（水平阶跃门限）",
+    "upward trend": "趋势分 ≥ 1.0（上升趋势门限）",
+    "downward trend": "趋势分 ≤ -1.0（下降趋势门限）",
+    "fixed seasonality": "自相关峰 ≥ 0.5（周期门限）",
+    "shifting seasonality": "自相关峰 ≥ 0.5 且相位/幅度漂移",
+    "increased volatility": "前后半段波动率比 ≥ 1.6",
+    "decreased volatility": "前后半段波动率比 ≤ 0.62"
+  }
+}
